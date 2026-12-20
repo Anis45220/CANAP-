@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19142b">
+<title>CANAP’ • Jeu de soirée</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 32%,#382759,transparent 58%),#161225;color:#fff8e9;font:600 16px/1.45 system-ui,sans-serif;min-height:100svh;text-align:center;--green:#d4fc72;--purple:#c3abff;--ink:#151123}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:20px 5%;max-width:1220px;margin:auto}strong,h1,h2,.brand{font-family:"Arial Black",system-ui,sans-serif;font-weight:1000;letter-spacing:-.05em}.brand{font-size:23px;transform:rotate(-4deg);}i{color:var(--green)}main{width:min(420px,90%);margin:0 auto;padding:2vh 0 32px}main.home{padding-top:clamp(0px,5vh,65px)}button,input,select{font:inherit;border:0;border-radius:17px;width:100%;padding:16px;margin:6px 0;color:var(--ink);font-weight:850}button{background:var(--green);box-shadow:0 5px #8faf43;cursor:pointer;transition:transform .15s;font-size:18px}button:hover{transform:translateY(-2px)}button:active{transform:translateY(3px)}button:disabled{opacity:.42;cursor:default;transform:none}.alt{background:var(--purple);box-shadow:0 5px #8260c9}.ghost,.small{width:auto;color:#dfd7f0;box-shadow:none;background:none;font-weight:700;font-size:14px;padding:9px 13px}.small{border:1px solid #ffffff36;border-radius:30px;background:#ffffff09}.ghost:hover,.small:hover{color:white;background:#ffffff15}
+h1{font-size:clamp(65px,16vw,96px);line-height:1;margin:0;transform:rotate(-4deg);letter-spacing:-.095em;text-shadow:0 6px #8654dc,0 10px #120d20;-webkit-text-stroke:2px}h2{font-size:34px;margin:12px 0;line-height:1.12}p{color:#d5cde5;font-weight:500;margin:12px 0 22px}.home p{margin:20px 0 24px;font-weight:650}.art{width:93%;max-height:30svh;display:block;margin:0 auto -12px;overflow:visible}.home button:not(.ghost){display:flex;justify-content:space-between;padding:17px 23px;margin:15px 0}.home .ghost{margin-top:10px}.panel,dialog{background:#302744;border:1px solid #ffffff20;border-radius:26px;padding:21px;margin:18px 0}dialog{margin:auto;color:inherit;width:min(410px,93%);text-align:left}dialog::backdrop{background:#100c20cf;backdrop-filter:blur(6px)}label{display:block;text-align:left;margin:16px 0;color:#e3daf8;font-size:14px}input,select{font-size:18px;background:#201931;color:white;border:2px solid #524568}input:focus{outline:2px solid var(--purple)}.code{font-size:36px;letter-spacing:.13em;color:var(--green);text-align:center;font-weight:950}small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);font-weight:850}.row{display:flex;align-items:center;gap:12px;text-align:left;margin:12px 0;overflow-wrap:anywhere}.row b{margin-left:auto;color:var(--green);font-size:14px;white-space:nowrap}.avatar{display:grid;place-items:center;flex:none;width:39px;height:39px;background:var(--purple);border-radius:50%;font-weight:950;color:var(--ink)}.secret{background:var(--purple);color:var(--ink);padding:30px 12px;border:3px dashed #201931;outline:5px solid var(--purple);font-size:31px;overflow-wrap:anywhere}.secret small{color:#49346c}#notice{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#ffd085;color:#231735;border-radius:16px;padding:14px;width:min(380px,90%);z-index:5}#notice:empty{display:none}.muted{opacity:.6}h2,button{overflow-wrap:anywhere}.line>*{flex:1}.selected{outline:3px solid white;outline-offset:3px}.under{font-size:13px;color:#b9acca;margin-top:20px}.tag{display:inline-block;background:#37294e;padding:7px 15px;border-radius:50px} @media(max-height:710px){header{padding:8px 5%}main.home{padding-top:0}.art{max-height:25svh}.home p{margin:14px 0}.home button:not(.ghost){padding:14px 20px}}
+</style>
+<header><div class="brand">CANAP<i>’</i></div><button class="small" onclick="rules.showModal()">ⓘ　Règles</button></header>
+<main id="app"></main><div role="status" id="notice"></div>
+<dialog id="rules"><small>4 joueurs · 5 ou 10 manches</small><h2>Comment jouer ?</h2>
+<p>Crée un salon et partage le code. Chacun ouvre sa carte en secret sur son téléphone.</p>
+<b>Les faux jumeaux</b><p>Trois joueurs ont le même mot. Le quatrième a un mot voisin et ignore qu’il est l’intrus.</p>
+<b>Page blanche</b><p>L’intrus n’a aucun mot. Il improvise et, s’il est démasqué, peut encore gagner en trouvant le mot du groupe.</p>
+<p>À ton tour, dis un seul indice à voix haute, sans prononcer ton mot. Après les quatre indices, vote en secret. Si l’intrus est seul en tête et perd, les trois autres gagnent 2 points chacun. Sinon, l’intrus gagne 3 points, même en cas d’égalité en tête.</p><button onclick="rules.close()">Compris !</button></dialog>
+<template id="hero">
+<svg class="art" viewBox="0 0 400 236" xmlns="http://www.w3.org/2000/svg" aria-label="Trois coussins complices sur un canapé violet">
+<ellipse cx="198" cy="210" rx="162" ry="15" fill="#120d21"/>
+<g stroke="#191027" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#ffc561" d="M88 184v32h18l10-31m169 0 9 31h18v-32"/>
+<rect x="57" y="51" width="286" height="131" rx="43" fill="#b78aff"/>
+<rect x="67" y="64" width="266" height="109" rx="33" fill="#9666e4" stroke="none"/>
+<path fill="#8051cb" d="M46 139h308v45q0 17-22 17H68q-22 0-22-17Z"/>
+<rect x="69" y="132" width="262" height="44" rx="18" fill="#cbabff"/>
+<path d="M199 136v40"/>
+<defs><g id="eyes" fill="#191027" stroke="none"><ellipse rx="5" ry="10"/><ellipse cx="27" rx="5" ry="10"/></g></defs>
+<g transform="translate(68 72) rotate(-14 48 40)">
+<path fill="#ff91b6" d="M7 17Q-5-17 23 0Q52-7 76 1Q104-18 91 17L92 63Q103 92 77 79Q45 87 19 77Q-9 93 4 60Z"/>
+<use href="#eyes" x="42" y="33"/><path d="M42 53q12 11 23-1" fill="none"/></g>
+<g transform="translate(233 68) rotate(14 48 40)">
+<path fill="#d3fa71" d="M7 17Q-5-17 23 0Q52-7 76 1Q104-18 91 17L92 63Q103 92 77 79Q45 87 19 77Q-9 93 4 60Z"/>
+<path d="m23 24 11 7-12 5m38-12-11 7 12 5M32 50q12 21 22-2Z" fill="#191027"/></g>
+<g transform="translate(142 32) rotate(5 55 55)">
+<path fill="#ffca55" d="M8 26Q-11-14 25 4Q51-4 86 5Q126-14 106 26Q119 64 108 88Q126 125 90 108Q56 117 23 109Q-11 125 6 86Q-4 50 8 26Z"/>
+<path fill="#251636" d="M13 39h88q-3 31-23 27Q62 65 57 45Q53 67 34 66Q16 66 13 39Z"/>
+<path stroke="#fff9df" stroke-width="3" d="m26 54 8-8m39 9 8-8"/>
+<path d="M44 78q10 9 24-2" fill="none"/></g>
+<path fill="#ae7cf6" d="M42 177q-3-31-13-40C6 95 76 83 78 125l4 55q-19 10-40-3Zm316 0q3-31 13-40c23-42-47-54-49-12l-4 55q19 10 40-3Z"/>
+<path d="M38 122q5-10 15-8m282 7q4-8 13-7" stroke="#e1caff" fill="none"/>
+</g>
+<g fill="#e1fd88"><path id="spark" d="M39 21Q42 45 61 47Q42 50 39 73Q36 50 17 47Q36 44 39 21"/><use href="#spark" transform="translate(330 27) scale(.8)"/></g>
+<path stroke="#fe97ba" stroke-width="6" stroke-linecap="round" d="m304 32 9-17m3 24 16-6M112 30l-12-14"/>
+</svg><h1>CANAP<i>’</i></h1><p>Quatre potes, zéro prise de tête.</p>
+<button data-a="create">Créer une partie <span>＋</span></button><button class="alt" data-a="join">Rejoindre une partie <span>→</span></button>
+<button class="ghost" data-a="demo">▷　Tester une manche en solo</button>
+</template>
+<script>
+const SERVER="" // URL HTTPS du serveur si le site est hébergé séparément
+const api=SERVER+'/api', invite=new URLSearchParams(location.search).get('code')||''
+const modes=['Les faux jumeaux','Page blanche']
+let s,busy=false,show=false,demo=false,mode=0,n=5,timer,old='',offline=false
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(a,t,c='')=>'<button class="'+c+'" data-a="'+a+'">'+t+'</button>'
+const back=btn('home','← Retour','ghost')
+const title=t=>'<h2>'+t+'</h2>'
+const playerName=i=>esc(s.players[i].name)
+function note(t){notice.textContent=t;clearTimeout(timer);timer=setTimeout(()=>notice.textContent='',4500)}
+function home(){
+ s=null;demo=show=offline=false;old='';app.className='home';app.innerHTML=hero.innerHTML
+}
+function form(join){
+ app.className=''
+ app.innerHTML=back+title(join?'Rejoindre le salon':'Créer un salon')+'<p>'+ (join?'Entre le code donné par ton hôte.':'Invite trois amis avec ton code privé.')+'</p><form class="panel"><label>Ton prénom<input required name="nickname" autocomplete="given-name" maxlength="18" placeholder="Ex. Anis"></label>'+(join?'<label>Code du salon<input class="code" name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="000000" value="'+esc(invite)+'"></label>':'')+'<button>'+(join?'Rejoindre':'Obtenir mon code')+'　→</button></form>'
+ app.querySelector('form').onsubmit=e=>{
+  e.preventDefault();const f=e.target.elements
+  send(join?'join':'create',{name:f.nickname.value,code:f.pin?.value})
+ }
+}
+function remember(value){try{if(value)localStorage.setItem('canap-session',JSON.stringify(value));else localStorage.removeItem('canap-session')}catch{}}
+async function send(op,data={}){
+ if(busy){if(op!=='sync')setTimeout(()=>{if(s&&s.step===data.guard&&!demo)send(op,data)},180);return}
+ busy=true
+ try{
+  const res=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:s?.code,token:s?.token,step:s?.step,op,...data}),signal:AbortSignal.timeout(6500)})
+  if(!res.headers.get('content-type')?.includes('application/json'))throw Error()
+  const next=await res.json()
+  if(next.error){
+   if(op==='sync'){remember(null);home()}
+   note(next.error);return
+  }
+  if(op==='leave'){remember(null);home();return}
+  if(offline||s?.step!==next.step)show=false
+  offline=false;s=next;remember({code:s.code,token:s.token})
+  render()
+ }catch{
+  if(s){
+   offline=true;old='';app.innerHTML=title('Connexion perdue')+'<p>On essaie de te reconnecter…</p>'+btn('sync','Réessayer')+btn('forget','Oublier ce salon','ghost')
+  }else note('Serveur inaccessible. Lance le serveur CANAP’ ou teste la démo solo.')
+ }finally{busy=false}
+}
+function rows(scores=false){
+ return s.players.map((p,i)=>({ ...p,i })).sort((a,b)=>scores?b.score-a.score:0).map(({i,online,owner,score})=>'<div class="row"><span class="avatar" style="background:'+['#ff99ba','#cfafef','#d4fc72','#ffc663'][i]+'">'+esc(Array.from(s.players[i].name)[0].toUpperCase())+'</span>'+playerName(i)+(i===s.me?' (toi)':'')+'<b>'+(scores?score+' pts':!online?'Absent':owner?'Hôte':'En ligne')+'</b></div>').join('')
+}
+function view(){
+ const {stage,players,me,host,mine,current,count,result:r}=s
+ if(stage==='lobby'){
+ const ready=players.filter(p=>p.online).length===4
+ return '<small>Code du salon</small><div class="code">'+s.code+'</div>'+btn('share','Partager le lien ↗','small')+'<section class="panel"><small>Sur le canapé · '+players.length+'/4</small>'+rows()+'</section>'+
+ (host&&players.some(p=>!p.online)?btn('reset','Retirer les absents','small'):'')+
+ (host?'<div class="line">'+modes.map((m,i)=>btn('mode'+i,m,'alt '+(mode===i?'selected':''))).join('')+'</div><p>'+(mode?'Un joueur sans mot doit improviser.':'Un joueur a un mot légèrement différent.')+'</p>'+btn('length',n+' manches ⇄','small')+'<button data-a="start" '+(ready?'':'disabled')+'>'+(ready?'Lancer la partie':'En attente de 4 joueurs')+'</button>':'<p>L’hôte choisit le jeu et lance la partie à quatre.</p>')
+ }
+ const card=show?'<section class="panel secret"><small>'+ (s.card?'Ton mot':'Tu es l’intrus')+'</small><br>'+esc(s.card||'Improvise !')+'</section>'+btn('hide','Masquer ma carte','small'):btn('show','Voir ma carte','alt')
+ if(stage==='card')return title('À l’abri des regards')+'<p>Mémorise ta carte sans la montrer aux autres.</p>'+card+(mine?'<p>Joueurs prêts · '+count+'/4</p>':show?btn('ready','J’ai compris'): '')
+ if(stage==='talk')return '<p>Indice '+(s.turn+1)+' sur 4</p>'+title(me===current?'À toi de jouer !':'À '+playerName(current)+' de jouer')+'<p>'+(me===current?'Dis un indice en un seul mot à voix haute. Ne révèle pas ta carte.':'Écoute son indice et repère les suspects.')+'</p>'+card+(me===current?btn('done','J’ai donné mon indice →'):'')
+ if(stage==='vote')return title(mine?'Vote enregistré':'Qui est l’intrus ?')+'<p>Votes secrets · '+count+'/4</p>'+(mine?'En attente des autres joueurs…':players.map((p,i)=>i===me?'':btn('v'+i,playerName(i),'alt')).join(''))
+ if(stage==='guess')return title('Dernière chance')+(mine?'<p>Tu es démasqué ! Devine le mot commun pour gagner.</p><input id="word" maxlength="40" placeholder="Ton idée">'+btn('guess','Valider ma réponse'):'<p>L’intrus essaie de deviner votre mot…</p>')
+ const end=s.num===s.n,top=Math.max(...players.map(p=>p.score))
+ return title(r.win?'L’intrus gagne !':'Intrus démasqué !')+'<p>'+playerName(r.special)+' était l’intrus.<br>Groupe · '+esc(r.pair[0])+'<br>Intrus · '+esc(r.pair[1]||'Carte blanche')+(r.guess?'<br>Réponse · '+esc(r.guess):'')+'</p><details><summary>Détail des votes</summary>'+players.map((_,i)=>'<div>'+playerName(i)+' → '+playerName(r.votes[i])+'</div>').join('')+'</details><section class="panel"><small>'+(end?'Podium final':'Classement')+'</small>'+rows(true)+(end?'🏆 '+players.map((p,i)=>p.score===top?playerName(i):'').filter(Boolean).join(' & '):'')+'</section>'+(demo?btn('home','Terminer la démo'):host?btn(end?'reset':'next',end?'Rejouer ou changer de jeu':'Manche suivante →'):'<p>En attente de l’hôte…</p>')
+}
+function render(){
+ const key=JSON.stringify([s,mode,n,show])
+ if(old===key)return
+ old=key;app.className=''
+ const prev=document.getElementById('word')?.value
+ app.innerHTML=(demo?'<p class="tag">Démo solo · 3 amis simulés</p>':'')+(s.stage==='lobby'?'':'<small>'+modes[s.mode]+' · '+s.num+'/'+s.n+'</small>')+view()+
+ (demo?btn('home','Quitter la démo','ghost'):'<footer>'+btn('leave','Quitter','ghost')+(s.host&&s.stage!=='lobby'?btn('abort','Retour au salon','ghost'):'')+'</footer>')
+ if(prev&&document.getElementById('word'))document.getElementById('word').value=prev
+}
+function solo(a){
+ if(a==='demo'){
+  demo=true;s={stage:'card',card:'Plage',mode:0,me:0,players:['Toi','Léa','Nils','Sam'].map(name=>({name,score:0})),num:1,n:1,count:3}
+ }else if(a==='ready')Object.assign(s,{stage:'talk',current:0,turn:0})
+ else if(a==='done')Object.assign(s,{stage:'vote',count:3})
+ else if(a.startsWith('v')){
+  const win=a!=='v2'
+  s.stage='result';s.result={special:2,pair:['Plage','Piscine'],win,votes:[+a[1],2,1,1]}
+  s.players.forEach((p,i)=>p.score=i===2?(win?3:0):(win?0:2))
+ }
+ show=false;render()
+ if(a==='done')app.querySelector('h2').insertAdjacentHTML('afterend','<p>Léa · Sable<br>Nils · Chlore<br>Sam · Vagues</p>')
+}
+app.onclick=async e=>{
+ const a=e.target.closest('button')?.dataset.a
+ if(!a)return
+ if(busy&&!s)return
+ if(busy&&a==='forget')return
+ if(a==='home')return home()
+ if(a==='forget'){remember(null);return home()}
+ if(a==='create'||a==='join')return form(a==='join')
+ if(a==='show'||a==='hide'){show=a==='show';return render()}
+ if(demo||a==='demo')return solo(a)
+ if(a==='share'){
+  const url=location.href.split(/[?#]/)[0]+'?code='+s.code
+  try{if(navigator.share)await navigator.share({title:'CANAP’',url});else{await navigator.clipboard.writeText(url);note('Lien copié !')}}catch(e){if(e.name!=='AbortError')prompt('Copie ce lien',url)}
+  return
+ }
+ if(a.startsWith('mode')){mode=+a[4];return render()}
+ if(a==='length'){n=n===5?10:5;return render()}
+ if(a==='leave'&&!confirm('Quitter le salon ? La partie en cours sera arrêtée.'))return
+ if(a==='abort'&&!confirm('Arrêter la partie et retirer les absents ?'))return
+ send(a.startsWith('v')?'vote':a==='abort'?'reset':a,{guard:s.step,mode,n,target:+a[1],word:document.getElementById('word')?.value})
+}
+document.addEventListener('visibilitychange',()=>{
+ if(show){show=false;render()}
+ if(!document.hidden&&s&&!demo)send('sync')
+})
+home()
+try{s=JSON.parse(localStorage.getItem('canap-session'))}catch{}
+if(s&&(!invite||invite===s.code)){app.innerHTML='Reconnexion…';send('sync')}
+else if(invite){s=null;form(true)}
+setInterval(()=>{if(s&&!demo&&!document.hidden)send('sync')},1250)
+</script></html>
